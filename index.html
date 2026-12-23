@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YiAn的ACM算法训练博客</title>
+    <!--TODO:后续记得加入英译-->
+</head>
+
+<body>
+    <h1>欢迎来到YiAn的ACM算法训练博客</h1>
+    <p>这里记录了YiAn的ACM算法旅程,加油everyone!</p>
+    <p> 并且加入了一些有纪念意义的生活片段来增添趣味性</p>
+    <h2>常用OI平台:</h2>
+    <ul>
+        <li><a href="https://codeforces.com/" target="_blank">Codeforces</a></li>
+        <li><a href="https://leetcode.com/" target="_blank">LeetCode</a></li>
+        <li><a href="https://luogu.com.cn/" target="_blank">洛谷</a></li>
+    </ul>
+
+    <h2>第一条博客(2026.12.23-2026.12.23)</h2>
+    <p>主要内容概要:
+        <a href="https://codeforces.com/contest/2304" target="_blank">Codeforces Round 1142 Div3</a>
+        的补题记录
+    </p>
+
+    <h3>note 1:</h3>
+    <p>今天我借助AI(ChatGPT)正式开始着手编辑属于我的ACM算法训练博客--1</p>
+    <p>希望能够取得一个自己满意的结果</p>
+
+    <h3>
+        note 2:
+        <a href="https://codeforces.com/contest/2304/problem/D" target="_blank">
+            CF2304D - Ooowl
+        </a>
+    </h3>
+
+    <hr>
+
+    <article>
+        <p>算法标签：枚举、贪心、前后缀统计</p>
+
+        <section>
+            <h4>一、题目解析</h4>
+
+            <p>
+                观察目标子序列 oo...owl，只有 o 的数量不确定，
+                因此枚举 w 的位置 i，将问题划分为三个部分。
+            </p>
+
+            <ul>
+                <li>左侧：尽可能多地获取 o。</li>
+                <li>中间：若当前位置不是 w，则消耗一次修改机会。</li>
+                <li>右侧：若不存在 l，则消耗一次修改机会。</li>
+            </ul>
+
+            <p>
+                设构造 wl 的最小代价为 need，左侧已有 cnt 个 o，
+                将剩余修改次数全部用于增加 o 的数量。
+            </p>
+
+            <p>在满足至少存在一个 o 的前提下，更新答案：</p>
+
+            <pre><code>ans = max(ans, 2 + min(i, cnt + k - need));</code></pre>
+
+            <p>
+                通过动态维护左右两侧的字符数量，
+                可以实现 O(n) 时间复杂度和 O(1) 额外空间复杂度。
+            </p>
+        </section>
+
+        <section>
+            <h4>二、我的代码及分析</h4>
+
+            <details>
+                <summary>查看首版 AC 代码（C++）</summary>
+
+                <pre><code>#include&lt;bits/stdc++.h&gt;
+using namespace std;
+int main() {
+    int t;
+    cin &gt;&gt; t;
+    while (t--) {
+        int n, k;
+        cin &gt;&gt; n &gt;&gt; k;
+        string s;
+        cin &gt;&gt; s;
+        vector&lt;bool&gt;right_has_l(n);
+        vector&lt;int&gt;left_o_numbers(n);
+        for (int l = 1, r = n - 2; l &lt; n - 1 &amp;&amp; r &gt; 0; l++, r--) {
+            left_o_numbers[l] = left_o_numbers[l - 1];
+            if (s[l - 1] == 'o')left_o_numbers[l] ++;
+            if (s[r + 1] == 'l' || right_has_l[r + 1])right_has_l[r] = true;
+        }
+        int ans = 0;
+        for (int i = 1; i &lt; n - 1; i++) {
+            int need = 0;
+            if (s[i] != 'w')need++;
+            if (!right_has_l[i])need++;
+            if (need + (left_o_numbers[i] == 0) &gt; k)continue;
+            else ans = max(ans, 2 + min(i, left_o_numbers[i] + k - need));
+        }
+        cout &lt;&lt; ans &lt;&lt; endl;
+    }
+    return 0;
+}</code></pre>
+            </details>
+
+            <p>
+                该实现采用双向遍历，在同一个循环内完成前后缀预处理，
+                分别记录左侧 o 的数量和右侧是否存在 l，
+                从而实现 O(1) 的单次查询。
+            </p>
+
+            <p>其中，利用布尔表达式简化了合法性判断：</p>
+
+            <pre><code>if (need + (left_o_numbers[i] == 0) &gt; k)continue;</code></pre>
+
+            <p>
+                当左侧不存在 o 时，需要额外消耗一次修改机会，
+                以保证能够构造出最短合法子序列 owl。
+            </p>
+
+            <ul>
+                <li>时间复杂度：O(n)</li>
+                <li>空间复杂度：O(n)</li>
+            </ul>
+
+            <p>
+                <strong>优化方向：</strong>
+                当前实现已达到最优时间复杂度，
+                使用滚动统计代替两个辅助数组，
+                可将额外空间复杂度降低至 O(1)。
+            </p>
+        </section>
+
+                <footer>
+            <small>此段内容由ChatGPT生成</small>
+            <hr>
+        </footer>
+    </article>
+
+</body>
+
+</html>
