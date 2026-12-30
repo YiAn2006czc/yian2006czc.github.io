@@ -5,78 +5,77 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>YiAn的ACM算法训练博客</title>
-    <!--TODO:后续记得加入英译-->
 </head>
 
 <body>
     <h1>欢迎来到YiAn的ACM算法训练博客</h1>
-    <p>这里记录了YiAn的ACM算法旅程,加油everyone!</p>
-    <p> 并且加入了一些有纪念意义的生活片段来增添趣味性</p>
-    <h2>常用OI平台:</h2>
+    <h2>这里记录了YiAn的ACM算法旅途</h2>
+    <h2>主要OI平台:</h2>
     <ul>
         <li><a href="https://codeforces.com/" target="_blank">Codeforces</a></li>
-        <li><a href="https://leetcode.com/" target="_blank">LeetCode</a></li>
-        <li><a href="https://luogu.com.cn/" target="_blank">洛谷</a></li>
     </ul>
 
-    <h2>第一条博客(2026.12.23-2026.12.23)</h2>
-    <p>主要内容概要:
+    <h2>Blog 1(2026.12.23-2026.12.31):</h2>
+    <p>内容概要:
         <a href="https://codeforces.com/contest/2304" target="_blank">Codeforces Round 1142 Div3</a>
         的补题记录
     </p>
 
-    <h3>note 1:</h3>
-    <p>今天我借助AI(ChatGPT)正式开始着手编辑属于我的ACM算法训练博客--1</p>
-    <p>希望能够取得一个自己满意的结果</p>
+    <h3>feeling 1:</h3>
+    <p>今天YiAn借助AI(ChatGPT)正式开始编辑自己的ACM算法训练博客</p>
+    <p>路漫漫其修远兮</p>
 
-    <h3>
-        note 2:
-        <a href="https://codeforces.com/contest/2304/problem/D" target="_blank">
-            CF2304D - Ooowl
-        </a>
+    <h3>major section 1:
+        <p>
+            problem D:
+            <a href="https://codeforces.com/contest/2304/problem/D" target="_blank">Ooowl</a>
+        </p>
     </h3>
+    <details>
+        <summary>问题标签: 动态规划(dp) 贪心(greedy) 字符串处理(strings) *1100</summary>
 
-    <hr>
 
-    <article>
-        <p>算法标签：枚举、贪心、前后缀统计</p>
 
-        <section>
-            <h4>一、题目解析</h4>
+        <hr>
 
-            <p>
-                观察目标子序列 oo...owl，只有 o 的数量不确定，
-                因此枚举 w 的位置 i，将问题划分为三个部分。
-            </p>
+        <article>
 
-            <ul>
-                <li>左侧：尽可能多地获取 o。</li>
-                <li>中间：若当前位置不是 w，则消耗一次修改机会。</li>
-                <li>右侧：若不存在 l，则消耗一次修改机会。</li>
-            </ul>
+            <section>
+                <h4>一、题目解析</h4>
 
-            <p>
-                设构造 wl 的最小代价为 need，左侧已有 cnt 个 o，
-                将剩余修改次数全部用于增加 o 的数量。
-            </p>
+                <p>
+                    观察目标子序列 oo...owl，只有 o 的数量不确定，
+                    因此枚举 w 的位置 i，将问题划分为三个部分。
+                </p>
 
-            <p>在满足至少存在一个 o 的前提下，更新答案：</p>
+                <ul>
+                    <li>左侧：尽可能多地获取 o。</li>
+                    <li>中间：若当前位置不是 w，则消耗一次修改机会。</li>
+                    <li>右侧：若不存在 l，则消耗一次修改机会。</li>
+                </ul>
 
-            <pre><code>ans = max(ans, 2 + min(i, cnt + k - need));</code></pre>
+                <p>
+                    设构造 wl 的最小代价为 need，左侧已有 cnt 个 o，
+                    将剩余修改次数全部用于增加 o 的数量。
+                </p>
 
-            <p>
-                通过动态维护左右两侧的字符数量，
-                可以实现 O(n) 时间复杂度和 O(1) 额外空间复杂度。
-            </p>
-        </section>
+                <p>在满足至少存在一个 o 的前提下，更新答案：</p>
 
-        <section>
-            <h4>二、我的代码及分析</h4>
+                <pre><code>ans = max(ans, 2 + min(i, cnt + k - need));</code></pre>
 
-            <details>
-                <summary>查看首版 AC 代码（C++）</summary>
+                <p>
+                    通过动态维护左右两侧的字符数量，
+                    可以实现 O(n) 时间复杂度和 O(1) 额外空间复杂度。
+                </p>
+            </section>
 
-                <pre><code>#include&lt;bits/stdc++.h&gt;
+            <section>
+                <h4>二、我的代码及分析</h4>
+
+                <details>
+                    <summary>查看首版 AC 代码（C++）</summary>
+
+                    <pre><code>#include&lt;bits/stdc++.h&gt;
 using namespace std;
 int main() {
     int t;
@@ -105,42 +104,468 @@ int main() {
     }
     return 0;
 }</code></pre>
-            </details>
+                </details>
 
-            <p>
-                该实现采用双向遍历，在同一个循环内完成前后缀预处理，
-                分别记录左侧 o 的数量和右侧是否存在 l，
-                从而实现 O(1) 的单次查询。
-            </p>
+                <p>
+                    该实现采用双向遍历，在同一个循环内完成前后缀预处理，
+                    分别记录左侧 o 的数量和右侧是否存在 l，
+                    从而实现 O(1) 的单次查询。
+                </p>
 
-            <p>其中，利用布尔表达式简化了合法性判断：</p>
+                <p>其中，利用布尔表达式简化了合法性判断：</p>
 
-            <pre><code>if (need + (left_o_numbers[i] == 0) &gt; k)continue;</code></pre>
+                <pre><code>if (need + (left_o_numbers[i] == 0) &gt; k)continue;</code></pre>
 
-            <p>
-                当左侧不存在 o 时，需要额外消耗一次修改机会，
-                以保证能够构造出最短合法子序列 owl。
-            </p>
+                <p>
+                    当左侧不存在 o 时，需要额外消耗一次修改机会，
+                    以保证能够构造出最短合法子序列 owl。
+                </p>
 
-            <ul>
-                <li>时间复杂度：O(n)</li>
-                <li>空间复杂度：O(n)</li>
-            </ul>
+                <ul>
+                    <li>时间复杂度：O(n)</li>
+                    <li>空间复杂度：O(n)</li>
+                </ul>
 
-            <p>
-                <strong>优化方向：</strong>
-                当前实现已达到最优时间复杂度，
-                使用滚动统计代替两个辅助数组，
-                可将额外空间复杂度降低至 O(1)。
-            </p>
-        </section>
+                <p>
+                    <strong>优化方向：</strong>
+                    当前实现已达到最优时间复杂度，
+                    使用滚动统计代替两个辅助数组，
+                    可将额外空间复杂度降低至 O(1)。
+                </p>
+            </section>
 
-                <footer>
-            <small>此段内容由ChatGPT生成</small>
+            <footer>
+                <hr>
+            </footer>
+        </article>
+    </details>
+
+    <h3>major section 2:</h3>
+    <p>problem E:
+        <a href="https://codeforces.com/contest/2304/problem/E" target="_blank">One-Step Shuffle</a>
+    </p>
+    <details>
+        <summary>问题标签: 动态规划(dp) *1300</summary>
+
+        <hr>
+        <article>
+            <section>
+                <h4>一、题目解析</h4>
+
+                <p><strong>核心思路</strong></p>
+
+                <p>由于每个元素最多移动一格，因此所有合法操作都可以转化为若干对互不重叠的相邻元素交换。</p>
+
+                <p>对于当前位置，有保持原位和与前一个元素交换两种决策，因此考虑线性 DP。</p>
+
+                <p><strong>状态定义</strong></p>
+
+                <ul>
+                    <li><code>dp[i][0]</code>：前 i+1 个元素中，下标 i 处的元素保持原位的最小代价。</li>
+                    <li><code>dp[i][1]</code>：前 i+1 个元素中，下标 i 处的元素与前一个元素交换的最小代价。</li>
+                </ul>
+
+                <p><strong>状态转移</strong></p>
+
+                <p>当前位置不交换，直接从前一个位置的两种状态转移。</p>
+
+                <pre><code>dp[i][0] = min(
+    abs(arr[i] - arr[i-1]) + dp[i-1][0],
+    abs(arr[i] - arr[i-2]) + dp[i-1][1]
+);</code></pre>
+
+                <p>当前位置与前一个位置交换，由于两个位置均已被占用，因此从 i-2 处转移。</p>
+
+                <pre><code>dp[i][1] = abs(arr[i] - arr[i-1]) + min(
+    abs(arr[i] - arr[i-2]) + dp[i-2][0],
+    abs(arr[i] - arr[i-3]) + dp[i-2][1]
+);</code></pre>
+
+                <p>最终答案为两种状态中的最小值。</p>
+
+                <pre><code>min(dp[n-1][0], dp[n-1][1]);</code></pre>
+            </section>
+
+
+
+            <section>
+                <h4>二、我的代码及分析</h4>
+
+                <!-- 第一版：暴力递归 -->
+                <details>
+                    <summary>第一版：暴力递归（C++）</summary>
+
+                    <pre><code>#include&lt;bits/stdc++.h&gt;
+using namespace std;
+typedef long long ll;
+ll f(vector&lt;ll&gt;&amp;arr, int n, int pos, int state) {
+    if (pos &lt;= 0 )return 0;
+    if (pos == 1)return abs(arr[0] - arr[1]);
+    if (pos == 2) {
+        if (state == 0)return min(abs(arr[0] - arr[1]) + abs(arr[1] - arr[2]), abs(arr[0] - arr[2]) + abs(arr[0] - arr[1]));
+        if (state == 1)return abs(arr[0] - arr[2]) + abs(arr[1] - arr[2]);
+    }
+    ll ret = LLONG_MAX;
+    if (state == 0)ret = min(abs(arr[pos] - arr[pos - 1]) + f(arr, n, pos - 1, 0), abs(arr[pos] - arr[pos - 2]) + f(arr, n, pos - 1, 1));
+    else ret = abs(arr[pos] - arr[pos - 1]) + min(abs(arr[pos] - arr[pos - 2]) + f(arr, n, pos - 2, 0), abs(arr[pos] - arr[pos - 3]) + f(arr, n, pos - 2, 1));
+    return ret;
+}
+int main() {
+    int t;
+    cin &gt;&gt; t;
+    while (t--) {
+        int n;
+        cin &gt;&gt; n;
+        vector&lt;ll&gt;arr(n);
+        for (int i = 0; i &lt; n; i++)cin &gt;&gt; arr[i];
+        cout &lt;&lt; min(f(arr, n, n - 1, 0), f(arr, n, n - 1, 1)) &lt;&lt; endl;
+    }
+    return 0;
+}</code></pre>
+                </details>
+
+                <p>
+                    我习惯在解决动态规划问题时先尝试编写暴力递归，
+                    通过递归的方式理解状态之间的关系，
+                    从而更加直观地推导状态转移方程。
+                </p>
+
+                <p>
+                    该版本通过递归枚举当前位置的两种状态，
+                    但由于存在大量重复子问题，无法通过大规模数据。
+                </p>
+
+                <ul>
+                    <li>时间复杂度：O(&phi;<sup>n</sup>)，其中 &phi; ≈ 1.618</li>
+                    <li>空间复杂度：O(n)</li>
+                </ul>
+
+                <!-- 第二版：线性DP -->
+                <details>
+                    <summary>第二版：线性 DP（AC）</summary>
+
+                    <pre><code>#include&lt;bits/stdc++.h&gt;
+using namespace std;
+typedef long long ll;
+int main() {
+    int t;
+    cin &gt;&gt; t;
+    while (t--) {
+        int n;
+        cin &gt;&gt; n;
+        vector&lt;ll&gt;arr(n);
+        for (int i = 0; i &lt; n; i++)cin &gt;&gt; arr[i];
+        vector&lt;vector&lt;ll&gt;&gt;dp(n, vector&lt;ll&gt;(2));
+        dp[1][0] = dp[1][1] = abs(arr[0] - arr[1]);
+        if (n &gt; 2) {
+            dp[2][0] = min(abs(arr[0] - arr[1]) + abs(arr[1] - arr[2]), abs(arr[0] - arr[2]) + abs(arr[0] - arr[1]));
+            dp[2][1] = abs(arr[0] - arr[2]) + abs(arr[1] - arr[2]);
+        }
+        for (int i = 3; i &lt; n; i++) {
+            dp[i][0] = min(abs(arr[i] - arr[i - 1]) + dp[i - 1][0], abs(arr[i] - arr[i - 2]) + dp[i - 1][1]);
+            dp[i][1] = abs(arr[i] - arr[i - 1]) + min(abs(arr[i] - arr[i - 2]) + dp[i - 2][0], abs(arr[i] - arr[i - 3]) + dp[i - 2][1]);
+        }
+        cout &lt;&lt; min(dp[n - 1][0], dp[n - 1][1]) &lt;&lt; endl;
+    }
+    return 0;
+}</code></pre>
+                </details>
+
+                <p>
+                    在暴力递归的基础上，将递归出口转换为 DP 初始化，
+                    将递归调用转换为数组查询，
+                    通过自底向上的方式消除重复计算。
+                </p>
+
+                <p><strong>递归与动态规划的对应关系</strong></p>
+
+                <ul>
+                    <li>递归参数：DP 状态定义。</li>
+                    <li>递归出口：DP 边界初始化。</li>
+                    <li>递归调用：DP 状态转移。</li>
+                    <li>递归返回值：对应状态的最优解。</li>
+                </ul>
+
+                <p><strong>复杂度分析</strong></p>
+
+                <ul>
+                    <li>时间复杂度：O(n)</li>
+                    <li>空间复杂度：O(n)</li>
+                </ul>
+
+                <p>
+                    <strong>优化方向：</strong>
+                    由于当前位置的状态仅依赖前两个位置的状态，
+                    因此可以使用滚动数组将额外空间复杂度降低至 O(1)。
+                </p>
+            </section>
+
             <hr>
-        </footer>
-    </article>
 
+            <footer>
+
+            </footer>
+        </article>
+    </details>
+    <h3>major section 3:</h3>
+    <p>problem F1:
+        <a href="https://codeforces.com/contest/2304/problem/F1" target="_blank">Monkey on Trees (Easy Version)</a>
+    </p>
+    <details>
+        <summary>问题标签: 动态规划(dp) 贪心(greedy) *1400</summary>
+
+        <hr>
+        <article>
+            <header>
+                <h3>note 4:
+                    <a href="https://codeforces.com/contest/2304/problem/F1" target="_blank">CF2304F1 - Monkey on Trees
+                        (Easy
+                        Version)</a>
+                </h3>
+                <p>算法标签：递归、动态规划、贪心、数学</p>
+            </header>
+
+            <hr>
+
+            <section>
+                <h4>一、题目解析</h4>
+
+                <p><strong>核心思路</strong></p>
+
+                <p>
+                    最初考虑枚举所有可能的跳点，通过动态规划求出到达每棵树所需的最少休息次数，
+                    但由于时间复杂度过高，需要进一步寻找题目中的数学性质。
+                </p>
+
+                <p>假设从第 j 棵树跳到第 i 棵树（j &lt; i），不休息时需要满足：</p>
+
+                <pre><code>x[i] - x[j] + h[i] &lt;= h[j]</code></pre>
+
+                <p>将不等式移项得到：</p>
+
+                <pre><code>x[i] + h[i] &lt;= x[j] + h[j]</code></pre>
+
+                <p>
+                    令 <code>merge[i] = x[i] + h[i]</code>，
+                    即可将原本的二维信息压缩为一维信息。
+                </p>
+
+                <ul>
+                    <li><code>merge[i] &lt;= merge[j]</code>：无需休息。</li>
+                    <li><code>merge[i] == merge[j] + 1</code>：需要休息一次。</li>
+                    <li><code>merge[i] &gt; merge[j] + 1</code>：无法直接跳跃。</li>
+                </ul>
+
+                <p><strong>贪心策略</strong></p>
+
+                <p>
+                    由于每次休息最多只能使可达值增加 1，
+                    因此只需要维护当前能够到达的最大值 maxnum。
+                </p>
+
+                <pre><code>if (merge[i] == maxnum + 1)maxnum++;</code></pre>
+
+                <p>
+                    小于等于当前最大值的跳点无法提升可达上限，
+                    大于当前最大值加一的跳点暂时无法到达，
+                    因此均可跳过。
+                </p>
+
+                <p>
+                    当 maxnum 大于等于终点的值时即可停止遍历。
+                    每次有效更新恰好对应一次休息，同时也达到了理论上的最少休息次数。
+                </p>
+            </section>
+
+
+            <section>
+                <h4>二、我的代码及分析</h4>
+
+                <!-- 第一版：暴力递归 -->
+                <details>
+                    <summary>第一版：暴力递归枚举跳点（C++）</summary>
+
+                    <pre><code>#include&lt;bits/stdc++.h&gt;
+using namespace std;
+//typedef long long ll;
+int f(vector&lt;int&gt;&amp;x, vector&lt;int&gt;&amp;h, int pos, int n) {
+    if (pos == 0)return 0;
+    int ans = INT_MAX;
+    for (int i = pos - 1; i &gt;= 0; i--) {
+        if (x[pos] - x[i] + h[pos] &gt; h[i] + 1)continue;
+        if (x[pos] - x[i] + h[pos] &lt;= h[i] &amp;&amp; f(x, h, i, n) != INT_MAX)ans = min(ans, f(x, h, i, n));
+        else if (x[pos] - x[i] + h[pos] == h[i] + 1 &amp;&amp; f(x, h, i, n) != INT_MAX)ans = min(ans, 1 + f(x, h, i, n));
+    }
+    return ans;
+}
+int main() {
+    int t;
+    cin &gt;&gt; t;
+    while (t--) {
+        int n;
+        cin &gt;&gt; n;
+        vector&lt;int&gt;x(n);
+        vector&lt;int&gt;h(n);
+        for (int i = 0; i &lt; n; i++)cin &gt;&gt; x[i] &gt;&gt; h[i];
+        int ans = f(x, h, n - 1, n);
+        cout &lt;&lt; (ans == INT_MAX ? -1 : ans) &lt;&lt; endl;
+    }
+    return 0;
+}</code></pre>
+                </details>
+
+                <p>
+                    延续上一题的解题习惯，首先尝试编写暴力递归。
+                    从终点出发，反向枚举所有能够跳到当前位置的跳点，
+                    递归求解最少休息次数。
+                </p>
+
+                <p>
+                    由于存在大量重复子问题，并且判断条件与更新答案时重复调用了递归函数，
+                    导致时间复杂度呈指数级增长。
+                </p>
+
+                <ul>
+                    <li>最坏时间复杂度：O(3<sup>n</sup>)</li>
+                    <li>空间复杂度：O(n)</li>
+                </ul>
+
+                <!-- 第二版：动态规划 -->
+                <details>
+                    <summary>第二版：动态规划枚举跳点（TLE）</summary>
+
+                    <pre><code>#include&lt;bits/stdc++.h&gt;
+using namespace std;
+int main() {
+    int t;
+    cin &gt;&gt; t;
+    while (t--) {
+        int n;
+        cin &gt;&gt; n;
+        vector&lt;int&gt;x(n);
+        vector&lt;int&gt;h(n);
+        for (int i = 0; i &lt; n; i++)cin &gt;&gt; x[i] &gt;&gt; h[i];
+        vector&lt;int&gt;dp(n, INT_MAX);
+        dp[0] = 0;
+        for (int i = 1; i &lt; n; i++) {
+            for (int j = i - 1; j &gt;= 0; j--) {
+                if (x[i] - x[j] + h[i] &lt;= h[j] &amp;&amp; dp[j] != INT_MAX)dp[i] = min(dp[i], dp[j]);
+                if (x[i] - x[j] + h[i] == h[j] + 1 &amp;&amp; dp[j] != INT_MAX)dp[i] = min(dp[i], 1 + dp[j]);
+            }
+        }
+        cout &lt;&lt; (dp[n - 1] == INT_MAX ? -1 : dp[n - 1]) &lt;&lt; endl;
+    }
+    return 0;
+}</code></pre>
+                </details>
+
+                <p>
+                    将递归转换为动态规划，定义 dp[i] 为到达第 i 个下标所需的最少休息次数，
+                    使用 INT_MAX 表示当前位置不可达。
+                </p>
+
+                <p><strong>状态转移</strong></p>
+
+                <ul>
+                    <li>无需休息：<code>dp[i] = min(dp[i], dp[j]);</code></li>
+                    <li>需要休息：<code>dp[i] = min(dp[i], dp[j] + 1);</code></li>
+                </ul>
+
+                <p>
+                    虽然消除了递归中的重复计算，
+                    但每次状态转移仍然需要枚举之前的所有跳点，
+                    最终导致超时。
+                </p>
+
+                <ul>
+                    <li>时间复杂度：O(n<sup>2</sup>)</li>
+                    <li>空间复杂度：O(n)</li>
+                </ul>
+
+                <!-- 第三版：贪心 -->
+                <details>
+                    <summary>第三版：贪心优化（AC）</summary>
+
+                    <pre><code>#include&lt;bits/stdc++.h&gt;
+using namespace std;
+int main() {
+    int t;
+    cin &gt;&gt; t;
+    while (t--) {
+        int n;
+        cin &gt;&gt; n;
+        vector&lt;int&gt;merge(n);
+        for (int i = 0, x, h; i &lt; n; i++) {
+            cin &gt;&gt; x &gt;&gt; h;
+            merge[i] = x + h;
+        }
+        int maxnum = merge[0];
+        for (int i = 1; i &lt; n; i++) {
+            if (maxnum &gt;= merge[n - 1])break;
+            if (merge[i] == maxnum + 1)maxnum++;
+        }
+        cout &lt;&lt; (maxnum &lt; merge[n - 1] ? -1 : maxnum - merge[0]) &lt;&lt; endl;
+    }
+    return 0;
+}</code></pre>
+                </details>
+
+                <p>
+                    通过不等式移项发现题目中的数学性质，
+                    将坐标与高度合并，利用贪心维护当前可达的最大值，
+                    从而省去枚举历史跳点的过程。
+                </p>
+
+                <p>其中，提前终止循环是计算最少休息次数的关键。</p>
+
+                <pre><code>if (maxnum &gt;= merge[n - 1])break;</code></pre>
+
+                <p>
+                    当终点已经可达时停止更新，
+                    避免产生不必要的休息次数，
+                    最终通过 maxnum 与起点值的差计算答案。
+                </p>
+
+                <ul>
+                    <li>时间复杂度：O(n)</li>
+                    <li>空间复杂度：O(n)</li>
+                </ul>
+
+                <p>
+                    <strong>优化方向：</strong>
+                    可以在输入过程中直接维护可达最大值，
+                    无需存储整个数组，最后根据起点和终点的差值计算答案，
+                    将额外空间复杂度降低至 O(1)。
+                </p>
+            </section>
+
+
+            <section>
+                <h4>三、解题总结</h4>
+
+                <p>
+                    暴力递归 → 动态规划 → 不等式移项 → 贪心优化
+                </p>
+
+                <p>
+                    本题最大的收获是，当动态规划的状态转移复杂度过高时，
+                    除了考虑使用数据结构进行优化，
+                    还可以重新审视题目中的数学关系，
+                    尝试寻找能够舍弃冗余状态的性质。
+                </p>
+
+                <p>
+                    有时候一个简单的不等式移项，
+                    就能改变整道题的解题思路。
+                </p>
+            </section>
+
+            <hr>
+
+            <footer>
+            </footer>
+        </article>
+    </details>
 </body>
 
 </html>
