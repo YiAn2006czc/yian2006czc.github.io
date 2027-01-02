@@ -51,29 +51,38 @@ codeBlocks.forEach(function (pre) {
 
 const backTop = document.getElementById("backTop");
 
-function updateBackTop() {
-
-    // 当页面向下滚动超过400px时显示按钮
-    if (window.scrollY > 400) {
-        backTop.style.display = "block";
+if (backTop) {
+    function updateBackTop() {
+        if (window.scrollY > 400) {
+            backTop.style.display = "block";
+        } else {
+            backTop.style.display = "none";
+        }
     }
-    else {
-        backTop.style.display = "none";
-    }
 
+    updateBackTop();
+
+    window.addEventListener("scroll", updateBackTop);
+
+    backTop.addEventListener("click", function () {
+        window.scrollTo({
+            top: 0
+        });
+    });
 }
 
-// 初始化按钮状态
-updateBackTop();
+// 返回主页
+const backHome = document.getElementById("backHome");
 
-// 监听网页滚动
-window.addEventListener("scroll", updateBackTop);
+if (backHome) {
+    backHome.addEventListener("click", function (event) {
+        event.preventDefault();
 
-// 点击后返回顶部
-backTop.addEventListener("click", function () {
+        window.close();
 
-    window.scrollTo({
-        top: 0
+        // 如果浏览器不允许关闭，则跳转主页
+        setTimeout(function () {
+            window.location.href = backHome.href;
+        }, 200);
     });
-
-});
+}
